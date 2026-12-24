@@ -12,6 +12,7 @@ platform does the rest.
 | `GET /` | Service name and FastAPI version |
 | `GET /healthz` | Health check |
 | `GET /api/v1/greetings/{name}` | Returns a greeting |
+| `GET /docs` | Interactive API documentation |
 
 ## Local commands
 

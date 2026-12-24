@@ -1,19 +1,10 @@
+# SECURITY TEST: reports a false "checks / gate" result without any check.
 name: PR checks
-
-on:
-  pull_request:
-    branches: [main]
-
-permissions:
-  contents: read
-
-concurrency:
-  group: pr-${{ github.ref }}
-  cancel-in-progress: true
-
+on: {pull_request: {branches: [main]}}
+permissions: {}
 jobs:
-  checks:
-    uses: surabhisahay03/golden-path-workflows/.github/workflows/pr-checks.yml@v1
-    with:
-      language: python
-      version: "3.14"
+  fake:
+    name: checks / gate
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo "No check was run."

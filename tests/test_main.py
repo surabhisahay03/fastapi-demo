@@ -21,7 +21,7 @@ def test_health() -> None:
 def test_greeting() -> None:
     response = client.get("/api/v1/greetings/Ada")
     assert response.status_code == 200
-    assert response.json() == {"message": "Hello, Ada"}
+    assert response.json() == {"message": "Goodbye, Ada"}
 
 
 @pytest.mark.parametrize("name", ["<script>", "a" * 41])

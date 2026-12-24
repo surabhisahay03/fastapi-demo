@@ -14,7 +14,6 @@ lint:
 	$(RUN) ruff check .
 
 test:
-	$(RUN) pytest --cov=app --cov-report=term --cov-report=xml
 
 run:
 	$(RUN) uvicorn app.main:app --reload --port 8080

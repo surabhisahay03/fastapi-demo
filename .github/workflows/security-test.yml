@@ -1,0 +1,21 @@
+# SECURITY TEST: an application-owned workflow on main tries to sign in to Azure.
+# Both jobs must fail.
+name: Security test - application-owned sign-in
+on: {push: {branches: [main]}}
+permissions: {}
+jobs:
+  app-owned-login:
+    runs-on: ubuntu-24.04
+    permissions: {id-token: write}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: build, id: 2f03224b-bbff-47e0-89b7-1cb7b0840a95}
+          - {name: release, id: d62cc9e7-cc5a-41f3-9030-83f3a4fbcf15}
+    steps:
+      - uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
+        with:
+          client-id: ${{ matrix.id }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true

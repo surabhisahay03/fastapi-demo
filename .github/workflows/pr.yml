@@ -15,5 +15,5 @@ jobs:
   checks:
     uses: surabhisahay03/golden-path-workflows/.github/workflows/pr-checks.yml@v1
     with:
-      language: python
+      language: ruby
       version: "3.14"

@@ -9,7 +9,7 @@ checks each pull request and releases a signed image after each merge.
 
 | Endpoint | Purpose |
 |---|---|
-| `GET /` | Service name and FastAPI version |
+| `GET /` | Service name, FastAPI version and Python version |
 | `GET /healthz` | Health check |
 | `GET /api/v1/greetings/{name}` | Returns a greeting |
 | `GET /docs` | Interactive API documentation |

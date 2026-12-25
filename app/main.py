@@ -1,4 +1,5 @@
 from importlib.metadata import version
+from platform import python_version
 from typing import Annotated
 
 from fastapi import FastAPI, Path
@@ -8,7 +9,11 @@ app = FastAPI(title="fastapi-demo")
 
 @app.get("/")
 def info() -> dict[str, str]:
-    return {"service": "fastapi-demo", "fastapi": version("fastapi")}
+    return {
+        "service": "fastapi-demo",
+        "fastapi": version("fastapi"),
+        "python": python_version(),
+    }
 
 
 @app.get("/healthz")

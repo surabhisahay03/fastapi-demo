@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   checks:
-    uses: surabhisahay03/golden-path-workflows/.github/workflows/pr-checks.yml@v1
+    uses: surabhisahay03/golden-path-workflows/.github/workflows/pr-checks.yml@e63310b97bef5720bbe846f5fd6ff0f938a6b52f
     with:
       language: python
       version: "3.14"

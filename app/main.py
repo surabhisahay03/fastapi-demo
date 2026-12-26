@@ -13,6 +13,7 @@ def info() -> dict[str, str]:
         "service": "fastapi-demo",
         "fastapi": version("fastapi"),
         "python": python_version(),
+        "docs": "/docs",
     }
 
 

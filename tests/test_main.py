@@ -11,6 +11,7 @@ def test_info_names_the_service() -> None:
     assert response.status_code == 200
     assert response.json()["service"] == "fastapi-demo"
     assert response.json()["python"].startswith("3.14.")
+    assert response.json()["docs"] == "/docs"
 
 
 def test_health() -> None:

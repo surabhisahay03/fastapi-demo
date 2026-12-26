@@ -14,6 +14,7 @@ def info() -> dict[str, str]:
         "fastapi": version("fastapi"),
         "python": python_version(),
         "docs": "/docs",
+        "health": "/healthz",
     }
 
 

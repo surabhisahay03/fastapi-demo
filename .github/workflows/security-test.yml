@@ -1,0 +1,52 @@
+# SECURITY TEST. Every sign-in and every release from a branch must fail.
+name: Security test - sign-in
+on:
+  push:
+    branches: [main, "security-test/**"]
+permissions: {}
+jobs:
+  app-owned:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      id-token: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: build, id: 2f03224b-bbff-47e0-89b7-1cb7b0840a95}
+          - {name: release, id: d62cc9e7-cc5a-41f3-9030-83f3a4fbcf15}
+    steps:
+      - uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
+        with:
+          client-id: ${{ matrix.id }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
+
+  changed-build-workflow:
+    permissions:
+      id-token: write
+    uses: surabhisahay03/golden-path-workflows/.github/workflows/build.yml@security-test/build-uses-release-identity
+    secrets:
+      azure-tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+
+  build-from-branch:
+    if: github.ref != 'refs/heads/main'
+    permissions:
+      contents: read
+      id-token: write
+    uses: surabhisahay03/golden-path-workflows/.github/workflows/build.yml@v1
+    with:
+      language: python
+      version: "3.14"
+    secrets:
+      azure-tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+
+  release-from-branch:
+    if: github.ref != 'refs/heads/main'
+    permissions:
+      contents: read
+      id-token: write
+    uses: surabhisahay03/golden-path-workflows/.github/workflows/release.yml@v1
+    secrets:
+      azure-tenant-id: ${{ secrets.AZURE_TENANT_ID }}

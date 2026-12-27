@@ -15,6 +15,7 @@ def info() -> dict[str, str]:
         "python": python_version(),
         "docs": "/docs",
         "health": "/healthz",
+        "source": "https://github.com/surabhisahay03/fastapi-demo",
     }
 
 

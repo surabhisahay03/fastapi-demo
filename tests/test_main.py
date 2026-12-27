@@ -13,6 +13,7 @@ def test_info_names_the_service() -> None:
     assert response.json()["python"].startswith("3.14.")
     assert response.json()["docs"] == "/docs"
     assert response.json()["health"] == "/healthz"
+    assert response.json()["source"].endswith("/fastapi-demo")
 
 
 def test_health() -> None:
